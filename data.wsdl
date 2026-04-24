@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="DataService"
+targetNamespace="http://example.com/data"
+xmlns="http://schemas.xmlsoap.org/wsdl/"
+xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+xmlns:tns="http://example.com/data"
+xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+    <!-- Types -->
+    <types>
+        <xsd:schema targetNamespace="http://example.com/data">
+
+            <xsd:element name="DataRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="value" type="xsd:float"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="DataResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="result" type="xsd:float"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+        </xsd:schema>
+    </types>
+
+    <!-- Messages -->
+    <message name="DataInput">
+        <part name="parameters" element="tns:DataRequest"/>
+    </message>
+
+    <message name="DataOutput">
+        <part name="parameters" element="tns:DataResponse"/>
+    </message>
+
+    <!-- PortType -->
+    <portType name="DataPortType">
+        <operation name="DecimalToBinary">
+            <input message="tns:DataInput"/>
+            <output message="tns:DataOutput"/>
+        </operation>
+
+        <operation name="BinaryToDecimal">
+            <input message="tns:DataInput"/>
+            <output message="tns:DataOutput"/>
+        </operation>
+
+    </portType>
+
+    <!-- Binding -->
+    <binding name="DataBinding" type="tns:DataPortType">
+        <soap:binding style="document"
+        transport="http://schemas.xmlsoap.org/soap/http"/>
+
+        <operation name="DecimalToBinary">
+            <soap:operation soapAction="DecimalToBinary"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+        </operation>
+
+        <operation name="BinaryToDecimal">
+            <soap:operation soapAction="BinaryToDecimal"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+        </operation>
+    </binding>
+
+    <!-- Service -->
+    <service name="DataService">
+        <port name="DataPort" binding="tns:DataBinding">
+            <soap:address location="http://localhost:8000/temperature"/>
+        </port>
+    </service>
+
+</definitions>
